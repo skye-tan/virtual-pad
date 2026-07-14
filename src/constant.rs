@@ -98,6 +98,8 @@ pub const SPECIAL_KEYS: &[(&str, KeyCode)] = &[
     ("KEY_NUMLOCK", KeyCode::KEY_NUMLOCK),
     ("KEY_SCROLLLOCK", KeyCode::KEY_SCROLLLOCK),
     ("KEY_PAUSE", KeyCode::KEY_PAUSE),
+    ("KEY_VOLUMEUP", KeyCode::KEY_VOLUMEUP),
+    ("KEY_VOLUMEDOWN", KeyCode::KEY_VOLUMEDOWN),
 ];
 
 pub const SYMBOL_KEYS: &[(&str, KeyCode)] = &[

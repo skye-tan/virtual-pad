@@ -1,4 +1,4 @@
-use std::{os::unix::io::AsRawFd, thread, time::Duration};
+use std::{os::fd::AsFd, thread, time::Duration};
 
 use anyhow::{Context, bail};
 use clap::Parser;
@@ -52,7 +52,7 @@ fn main() -> anyhow::Result<()> {
     let mut input_devices: Vec<input_device::InputDevice> = input_devices
         .into_iter()
         .filter(|input_device| {
-            let fd = input_device.device.as_raw_fd();
+            let fd = input_device.device.as_fd();
 
             let Ok(flags) = fcntl(fd, FcntlArg::F_GETFL) else {
                 return false;
@@ -68,12 +68,11 @@ fn main() -> anyhow::Result<()> {
         .collect();
 
     let mut virtual_keyboard = if config.emulate_other_keyboard_keys {
-        input_devices
-            .iter_mut()
-            .for_each(|input_device| match input_device.device_type {
-                input_device::DeviceType::Keyboard => input_device.device.grab().unwrap(),
-                _ => (),
-            });
+        input_devices.iter_mut().for_each(|input_device| {
+            if input_device.device_type == input_device::DeviceType::Keyboard {
+                input_device.device.grab().unwrap()
+            }
+        });
 
         Some(
             virtual_device::VirtualKeyboard::new()
