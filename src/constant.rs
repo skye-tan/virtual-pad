@@ -1,6 +1,6 @@
 use evdev::KeyCode;
 
-// Mouse buttons.
+/// Mouse buttons.
 pub const MOUSE_BUTTONS: &[(&str, KeyCode); 5] = &[
     ("BTN_LEFT", KeyCode::BTN_LEFT),
     ("BTN_RIGHT", KeyCode::BTN_RIGHT),
@@ -39,7 +39,7 @@ pub const ALPHABET_KEYS: &[(&str, KeyCode); 26] = &[
     ("KEY_Z", KeyCode::KEY_Z),
 ];
 
-// Number keys.
+/// Number keys.
 pub const NUMBER_KEYS: &[(&str, KeyCode); 10] = &[
     ("KEY_0", KeyCode::KEY_0),
     ("KEY_1", KeyCode::KEY_1),
@@ -53,7 +53,7 @@ pub const NUMBER_KEYS: &[(&str, KeyCode); 10] = &[
     ("KEY_9", KeyCode::KEY_9),
 ];
 
-// Number keys.
+/// Number keys.
 pub const FUNCTION_KEYS: &[(&str, KeyCode); 12] = &[
     ("KEY_F1", KeyCode::KEY_F1),
     ("KEY_F2", KeyCode::KEY_F2),
@@ -69,26 +69,71 @@ pub const FUNCTION_KEYS: &[(&str, KeyCode); 12] = &[
     ("KEY_F12", KeyCode::KEY_F12),
 ];
 
-// Special keys.
-pub const SPECIAL_KEYS: &[(&str, KeyCode); 15] = &[
+/// Special keys.
+pub const SPECIAL_KEYS: &[(&str, KeyCode)] = &[
     ("KEY_SPACE", KeyCode::KEY_SPACE),
     ("KEY_ENTER", KeyCode::KEY_ENTER),
-    ("KEY_ESC", KeyCode::KEY_ESC),
     ("KEY_TAB", KeyCode::KEY_TAB),
     ("KEY_BACKSPACE", KeyCode::KEY_BACKSPACE),
+    ("KEY_DELETE", KeyCode::KEY_DELETE),
+    ("KEY_INSERT", KeyCode::KEY_INSERT),
+    ("KEY_ESC", KeyCode::KEY_ESC),
     ("KEY_LEFTSHIFT", KeyCode::KEY_LEFTSHIFT),
     ("KEY_RIGHTSHIFT", KeyCode::KEY_RIGHTSHIFT),
     ("KEY_LEFTCTRL", KeyCode::KEY_LEFTCTRL),
     ("KEY_RIGHTCTRL", KeyCode::KEY_RIGHTCTRL),
     ("KEY_LEFTALT", KeyCode::KEY_LEFTALT),
     ("KEY_RIGHTALT", KeyCode::KEY_RIGHTALT),
+    ("KEY_LEFTMETA", KeyCode::KEY_LEFTMETA),
+    ("KEY_RIGHTMETA", KeyCode::KEY_RIGHTMETA),
+    ("KEY_CAPSLOCK", KeyCode::KEY_CAPSLOCK),
     ("KEY_UP", KeyCode::KEY_UP),
     ("KEY_DOWN", KeyCode::KEY_DOWN),
     ("KEY_LEFT", KeyCode::KEY_LEFT),
     ("KEY_RIGHT", KeyCode::KEY_RIGHT),
+    ("KEY_HOME", KeyCode::KEY_HOME),
+    ("KEY_END", KeyCode::KEY_END),
+    ("KEY_PAGEUP", KeyCode::KEY_PAGEUP),
+    ("KEY_PAGEDOWN", KeyCode::KEY_PAGEDOWN),
+    ("KEY_NUMLOCK", KeyCode::KEY_NUMLOCK),
+    ("KEY_SCROLLLOCK", KeyCode::KEY_SCROLLLOCK),
+    ("KEY_PAUSE", KeyCode::KEY_PAUSE),
 ];
 
-// Gamepad buttons.
+pub const SYMBOL_KEYS: &[(&str, KeyCode)] = &[
+    ("KEY_MINUS", KeyCode::KEY_MINUS),
+    ("KEY_EQUAL", KeyCode::KEY_EQUAL),
+    ("KEY_LEFTBRACE", KeyCode::KEY_LEFTBRACE),
+    ("KEY_RIGHTBRACE", KeyCode::KEY_RIGHTBRACE),
+    ("KEY_BACKSLASH", KeyCode::KEY_BACKSLASH),
+    ("KEY_SEMICOLON", KeyCode::KEY_SEMICOLON),
+    ("KEY_APOSTROPHE", KeyCode::KEY_APOSTROPHE),
+    ("KEY_GRAVE", KeyCode::KEY_GRAVE),
+    ("KEY_COMMA", KeyCode::KEY_COMMA),
+    ("KEY_DOT", KeyCode::KEY_DOT),
+    ("KEY_SLASH", KeyCode::KEY_SLASH),
+];
+
+pub const KEYPAD_KEYS: &[(&str, KeyCode)] = &[
+    ("KEY_KP0", KeyCode::KEY_KP0),
+    ("KEY_KP1", KeyCode::KEY_KP1),
+    ("KEY_KP2", KeyCode::KEY_KP2),
+    ("KEY_KP3", KeyCode::KEY_KP3),
+    ("KEY_KP4", KeyCode::KEY_KP4),
+    ("KEY_KP5", KeyCode::KEY_KP5),
+    ("KEY_KP6", KeyCode::KEY_KP6),
+    ("KEY_KP7", KeyCode::KEY_KP7),
+    ("KEY_KP8", KeyCode::KEY_KP8),
+    ("KEY_KP9", KeyCode::KEY_KP9),
+    ("KEY_KPDOT", KeyCode::KEY_KPDOT),
+    ("KEY_KPPLUS", KeyCode::KEY_KPPLUS),
+    ("KEY_KPMINUS", KeyCode::KEY_KPMINUS),
+    ("KEY_KPASTERISK", KeyCode::KEY_KPASTERISK),
+    ("KEY_KPSLASH", KeyCode::KEY_KPSLASH),
+    ("KEY_KPENTER", KeyCode::KEY_KPENTER),
+];
+
+/// Gamepad buttons.
 pub const GAMEPAD_BUTTONS: &[(&str, KeyCode); 11] = &[
     ("BTN_0", KeyCode::BTN_SOUTH),
     ("BTN_1", KeyCode::BTN_EAST),

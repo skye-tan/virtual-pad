@@ -13,7 +13,7 @@ mod config;
 mod constant;
 mod input_device;
 mod mapper;
-mod virtual_pad;
+mod virtual_device;
 
 fn main() -> anyhow::Result<()> {
     let command = cli::CliCommands::parse();
@@ -44,8 +44,9 @@ fn main() -> anyhow::Result<()> {
         cli::CliCommands::Emulate { config } => config::Config::load(&config)?,
     };
 
-    let mut virtual_pad = virtual_pad::VirtualPad::new(&config.pad_name)
+    let mut virtual_pad = virtual_device::VirtualPad::new(&config.pad_name)
         .context("failed to create the virtual pad")?;
+
     let mut mapper = mapper::Mapper::new(&config);
 
     let mut input_devices: Vec<input_device::InputDevice> = input_devices
@@ -66,6 +67,22 @@ fn main() -> anyhow::Result<()> {
         })
         .collect();
 
+    let mut virtual_keyboard = if config.emulate_other_keyboard_keys {
+        input_devices
+            .iter_mut()
+            .for_each(|input_device| match input_device.device_type {
+                input_device::DeviceType::Keyboard => input_device.device.grab().unwrap(),
+                _ => (),
+            });
+
+        Some(
+            virtual_device::VirtualKeyboard::new()
+                .context("failed to create the virtual keyboard")?,
+        )
+    } else {
+        None
+    };
+
     loop {
         for input_device in &mut input_devices {
             let Ok(events) = input_device.device.fetch_events() else {
@@ -73,9 +90,12 @@ fn main() -> anyhow::Result<()> {
             };
 
             for event in events {
-                if let Err(error) =
-                    mapper.process_event(&mut virtual_pad, &input_device.name, &event)
-                {
+                if let Err(error) = mapper.process_event(
+                    &mut virtual_pad,
+                    virtual_keyboard.as_mut(),
+                    &input_device.name,
+                    &event,
+                ) {
                     println!("{error:?}");
                 }
             }

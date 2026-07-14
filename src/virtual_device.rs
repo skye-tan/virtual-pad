@@ -3,7 +3,10 @@ use evdev::{
     uinput::VirtualDevice,
 };
 
-use crate::constant::GAMEPAD_BUTTONS;
+use crate::constant::{
+    ALPHABET_KEYS, FUNCTION_KEYS, GAMEPAD_BUTTONS, KEYPAD_KEYS, NUMBER_KEYS, SPECIAL_KEYS,
+    SYMBOL_KEYS,
+};
 
 pub struct VirtualPad {
     virtual_device: VirtualDevice,
@@ -43,6 +46,52 @@ impl VirtualPad {
             .build()?;
 
         Ok(VirtualPad { virtual_device })
+    }
+
+    pub fn emit(&mut self, events: &[InputEvent]) -> anyhow::Result<()> {
+        self.virtual_device.emit(events)?;
+        Ok(())
+    }
+}
+
+pub struct VirtualKeyboard {
+    virtual_device: VirtualDevice,
+}
+
+impl VirtualKeyboard {
+    pub fn new() -> anyhow::Result<Self> {
+        let mut keys = AttributeSet::<KeyCode>::new();
+
+        for (_, key_code) in ALPHABET_KEYS {
+            keys.insert(*key_code);
+        }
+
+        for (_, key_code) in NUMBER_KEYS {
+            keys.insert(*key_code);
+        }
+
+        for (_, key_code) in FUNCTION_KEYS {
+            keys.insert(*key_code);
+        }
+
+        for (_, key_code) in SPECIAL_KEYS {
+            keys.insert(*key_code);
+        }
+
+        for (_, key_code) in SYMBOL_KEYS {
+            keys.insert(*key_code);
+        }
+
+        for (_, key_code) in KEYPAD_KEYS {
+            keys.insert(*key_code);
+        }
+
+        let virtual_device = VirtualDevice::builder()?
+            .name("virtual-keyboard")
+            .with_keys(&keys)?
+            .build()?;
+
+        Ok(VirtualKeyboard { virtual_device })
     }
 
     pub fn emit(&mut self, events: &[InputEvent]) -> anyhow::Result<()> {

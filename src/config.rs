@@ -9,6 +9,8 @@ pub struct Config {
     #[serde(default)]
     pub mouse_grab_hotkey: Option<String>,
     #[serde(default)]
+    pub emulate_other_keyboard_keys: bool,
+    #[serde(default)]
     pub mouse: Vec<MouseMapping>,
     #[serde(default)]
     pub button: Vec<ButtonMapping>,

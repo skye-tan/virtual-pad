@@ -5,10 +5,11 @@ use evdev::{AbsoluteAxisCode, EventType, InputEvent, KeyCode};
 
 use crate::config::{ButtonMapping, Config, MouseMapping, Stick};
 use crate::constant::{
-    ALPHABET_KEYS, FUNCTION_KEYS, GAMEPAD_BUTTONS, MOUSE_BUTTONS, NUMBER_KEYS, SPECIAL_KEYS,
+    ALPHABET_KEYS, FUNCTION_KEYS, GAMEPAD_BUTTONS, KEYPAD_KEYS, MOUSE_BUTTONS, NUMBER_KEYS,
+    SPECIAL_KEYS,
 };
 use crate::input_device::{DeviceType, InputDevice};
-use crate::virtual_pad::VirtualPad;
+use crate::virtual_device::{VirtualKeyboard, VirtualPad};
 
 static KEY_LOOKUP: LazyLock<HashMap<String, KeyCode>> = LazyLock::new(build_key_lookup);
 
@@ -39,11 +40,14 @@ impl Mapper {
     pub(crate) fn process_event(
         &mut self,
         virtual_pad: &mut VirtualPad,
+        virtual_keyboard: Option<&mut VirtualKeyboard>,
         device_name: &str,
         event: &InputEvent,
     ) -> anyhow::Result<()> {
         match event.event_type() {
-            EventType::KEY => self.process_key_event(virtual_pad, device_name, event),
+            EventType::KEY => {
+                self.process_key_event(virtual_pad, virtual_keyboard, device_name, event)
+            }
             EventType::RELATIVE => self.process_relative_event(virtual_pad, device_name, event),
             _ => Ok(()),
         }
@@ -52,17 +56,21 @@ impl Mapper {
     fn process_key_event(
         &mut self,
         virtual_pad: &mut VirtualPad,
+        virtual_keyboard: Option<&mut VirtualKeyboard>,
         device_name: &str,
         event: &InputEvent,
     ) -> anyhow::Result<()> {
         let key_code = event.code();
         let is_pressed = event.value() != 0;
+        let key_value = if is_pressed { 1 } else { 0 };
+        let mut is_mapped = false;
 
         if let Some(mouse_grab_hotkey) = self.mouse_grab_hotkey
             && is_pressed
             && mouse_grab_hotkey.0 == key_code
         {
             self.mouse_grab_hotkey_is_pressed = true;
+            is_mapped = true;
         }
 
         for button_mapping in &self.button_mappings {
@@ -85,9 +93,13 @@ impl Mapper {
             };
 
             if input_key.0 == key_code {
-                let value = if is_pressed { 1 } else { 0 };
-                virtual_pad.emit(&[InputEvent::new(1, output_key.0, value)])?;
+                virtual_pad.emit(&[InputEvent::new(1, output_key.0, key_value)])?;
+                is_mapped = true;
             }
+        }
+
+        if !is_mapped && let Some(virtual_keyboard) = virtual_keyboard {
+            virtual_keyboard.emit(&[InputEvent::new(1, key_code, key_value)])?;
         }
 
         Ok(())
@@ -261,6 +273,14 @@ fn build_key_lookup() -> HashMap<String, KeyCode> {
     }
 
     for (key_name, key_code) in SPECIAL_KEYS {
+        key_lookup.insert(key_name.to_string(), *key_code);
+    }
+
+    for (key_name, key_code) in SPECIAL_KEYS {
+        key_lookup.insert(key_name.to_string(), *key_code);
+    }
+
+    for (key_name, key_code) in KEYPAD_KEYS {
         key_lookup.insert(key_name.to_string(), *key_code);
     }
 

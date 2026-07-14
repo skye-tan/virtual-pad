@@ -4,6 +4,9 @@ pad_name = "skye-pad"
 # Grabs the mouse cursor in order to hold it in place.
 mouse_grab_hotkey = "KEY_F1"
 
+# Determines if the keyboard devices should be grabbed in order to emulate the keys that are not used.
+emulate_other_keyboard_keys = true
+
 # Mouse to gamepad analog stick mappings.
 [[mouse]]
 name = ".*"
@@ -26,3 +29,8 @@ output = "BTN_1"
 name = ".*"
 input = "KEY_LEFTSHIFT"
 output = "BTN_3"
+
+[[button]]
+name = ".*"
+input = "KEY_ESC"
+output = "BTN_4"
