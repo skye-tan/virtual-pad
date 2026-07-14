@@ -1,0 +1,28 @@
+# Virtual pad's name.
+pad_name = "skye-pad"
+
+# Grabs the mouse cursor in order to hold it in place.
+mouse_grab_hotkey = "KEY_F1"
+
+# Mouse to gamepad analog stick mappings.
+[[mouse]]
+name = ".*"
+stick = "right"
+sensitivity = 80000.0
+release_timeout = 10
+
+# Keyboard mappings.
+[[button]]
+name = ".*"
+input = "BTN_LEFT"
+output = "BTN_0"
+
+[[button]]
+name = ".*"
+input = "BTN_RIGHT"
+output = "BTN_1"
+
+[[button]]
+name = ".*"
+input = "KEY_LEFTSHIFT"
+output = "BTN_3"
